@@ -1,0 +1,25 @@
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+/secrets/
+/config.local.*
+
+# Runtime state
+/data/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Build output
+/bin/
+/dist/
+/web/dist/
+node_modules/
