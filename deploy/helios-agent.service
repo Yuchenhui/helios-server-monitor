@@ -1,0 +1,44 @@
+[Unit]
+Description=Helios server monitor agent
+Documentation=file:/usr/share/doc/helios-agent/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=helios-agent
+Group=helios-agent
+ExecStart=/usr/local/bin/helios-agent -config /etc/helios/agent.json
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=20s
+
+# No privileges, no writable state, read-only counters only.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+ReadOnlyPaths=/proc
+
+# The agent is bounded by design; these are guard rails, not tuning knobs.
+MemoryMax=64M
+CPUQuota=10%
+
+[Install]
+WantedBy=multi-user.target

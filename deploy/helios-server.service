@@ -1,0 +1,43 @@
+[Unit]
+Description=Helios server monitor (report receiver and private console)
+Documentation=file:/usr/share/doc/helios-server/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=helios
+Group=helios
+StateDirectory=helios
+ConfigurationDirectory=helios
+ExecStart=/usr/local/bin/helios-server -config /etc/helios/server.json
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=20s
+
+# The console binds loopback only; the ingress proxy forwards one route.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+# Budget guard rail: the server target is 150 MiB resident.
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

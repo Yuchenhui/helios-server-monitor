@@ -1,0 +1,17 @@
+{
+  "node_id": "node-alpha",
+  "endpoint": "https://monitor.example.test",
+  "key_file": "/etc/helios/node.key",
+  "interval_seconds": 15,
+  "proc_root": "/proc",
+  "mounts": ["/", "/var"],
+  "interfaces": ["eth0"],
+  "devices": ["sda"],
+  "services": [
+    {"alias": "api", "url": "http://127.0.0.1:8080/health"},
+    {"alias": "db", "url": "http://127.0.0.1:9100/metrics"}
+  ],
+  "queue_max_bytes": 1048576,
+  "queue_max_age_seconds": 1800,
+  "tls_ca_file": ""
+}

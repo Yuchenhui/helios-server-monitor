@@ -1,0 +1,15 @@
+{
+  "services": [
+    "ssh.service",
+    "cron.service"
+  ],
+  "cert_paths": [
+    "/etc/ssl/certs/example.pem"
+  ],
+  "backup_paths": [
+    "/var/backups"
+  ],
+  "index_stale_hours": 4320,
+  "repo_stale_hours": 4320,
+  "singbox_ledger": false
+}

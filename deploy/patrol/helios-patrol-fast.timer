@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Helios patrol fast collector every 60 seconds
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=1s
+Unit=helios-patrol-fast.service
+
+[Install]
+WantedBy=timers.target

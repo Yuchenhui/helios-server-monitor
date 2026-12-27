@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Helios patrol security collector every 5 minutes
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=5min
+AccuracySec=30s
+Unit=helios-patrol-security.service
+
+[Install]
+WantedBy=timers.target

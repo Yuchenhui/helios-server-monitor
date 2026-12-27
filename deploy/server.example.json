@@ -1,0 +1,19 @@
+{
+  "listen": "127.0.0.1:8080",
+  "db_path": "/var/lib/helios/helios.db",
+  "admin_hash_file": "/etc/helios/admin.hash",
+  "maintenance_seconds": 60,
+  "inventory": {
+    "node-alpha": {
+      "name": "Example node",
+      "provider": "Example Cloud",
+      "logo": "example-cloud",
+      "region": "Example region",
+      "cpu": "Example CPU",
+      "vcpus": 2,
+      "ram_mib": 2048,
+      "disk_gib": 40,
+      "ips": ["192.0.2.10", "2001:db8::10"]
+    }
+  }
+}

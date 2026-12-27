@@ -2,7 +2,19 @@
 
 Helios is a planned, self-hosted monitor for a small fleet of Linux servers. It should answer three questions at a glance: **Which hosts are reachable? What changed? How fresh is the evidence?** Administration stays in SSH, outside the dashboard.
 
-**Status: design and repository scaffold.** There are no binaries, install scripts or running services yet. Start with the [implementation plan](docs/implementation-plan.md). All capabilities below are design targets, not release claims.
+**Status: MVP implemented, not yet validated on production hardware.** The agent, the receiver, SQLite storage, retention and the embedded dashboard exist and are covered by tests; the resource budgets and the soak in the plan are still unmeasured. Start with the [implementation plan](docs/implementation-plan.md) and the [failure matrix](docs/failure-matrix.md).
+
+## Build and test
+
+```sh
+npm --prefix web ci          # pinned frontend dependencies
+npm --prefix web run build   # produces web/dist, which Go embeds
+make build                   # bin/helios-agent and bin/helios-server
+make check                   # go vet and the full test suite
+```
+
+The frontend build must run before `make build`: `go:embed` refuses to compile a
+server without the dashboard bundle.
 
 ## How it will work
 
@@ -56,7 +68,7 @@ A push design avoids new inbound ports on monitored nodes. The receiver is still
 | `internal/storage/` | SQLite schema, queries and retention |
 | `internal/api/` | Ingestion, private reads and browser event stream |
 | `web/` | Dashboard sources |
-| `deploy/` | Future systemd and reverse-proxy examples, without live credentials |
+| `deploy/` | systemd units, ingress example and node/server setup, without live credentials |
 | `docs/` | Implementation roadmap and design decisions |
 
 ## Budgets to validate

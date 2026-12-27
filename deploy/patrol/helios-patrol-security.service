@@ -1,0 +1,43 @@
+[Unit]
+Description=Helios patrol security collector (local, read-only, banned IP snapshot)
+Documentation=file:/usr/share/doc/helios-patrol/README.md
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/local/lib/helios/patrol/helios-patrol.py security --config /etc/helios/patrol.json --out-dir /run/helios --max-seconds 45
+TimeoutStartSec=60
+TimeoutStopSec=10
+
+# Fixed environment: no shell, no proxy, fixed PATH.
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin
+Environment=LC_ALL=C
+Environment=LANG=C
+
+# Root reads local counters and writes only /run/helios.
+# ProtectSystem=full keeps /run writable so the collector can create /run/helios
+# (root:helios-agent 0750) on first run; the collector itself writes nowhere else.
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER
+AmbientCapabilities=
+
+# Guard rails, not tuning knobs.
+MemoryMax=128M
+CPUQuota=50%

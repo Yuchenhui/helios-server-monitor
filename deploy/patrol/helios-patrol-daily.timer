@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Helios patrol daily collector hourly (reads local package cache only)
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=1h
+AccuracySec=30s
+Unit=helios-patrol-daily.service
+
+[Install]
+WantedBy=timers.target
