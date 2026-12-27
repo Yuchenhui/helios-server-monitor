@@ -21,5 +21,4 @@
 # Build output
 /bin/
 /dist/
-/web/dist/
 node_modules/
